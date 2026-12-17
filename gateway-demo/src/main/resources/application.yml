@@ -3,16 +3,18 @@ spring:
     name: gateway-demo
   cloud:
     gateway:
-      metrics:
-        enabled: true   # default value (see /actuator/metrics/spring.cloud.gateway.requests and /actuator/metrics/spring.cloud.gateway.routes.count)
-      actuator:
-        verbose:
-          enabled: true   # see /actuator/gateway/routes
+      server:
+        webflux:
+          metrics:
+            enabled: true   # Set false to disable Gateway metrics such as /actuator/metrics/spring.cloud.gateway.routes.count.
+          actuator:
+            verbose:
+              enabled: true   # Default. Set false for raw predicate and filter strings at /actuator/gateway/routes.
 
 management:
   endpoint:
     gateway:
-      enabled: true       # default value
+      access: read-only   # Defaults to none. Use unrestricted to create, refresh, or delete routes.
   endpoints:
     web:
       exposure:
@@ -20,3 +22,7 @@ management:
   health:
     redis:
       enabled: true
+
+logging:
+  level:
+    org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder: ERROR

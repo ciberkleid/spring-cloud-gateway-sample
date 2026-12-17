@@ -1,9 +1,7 @@
 package com.example.gatewaydemo;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import org.springframework.cloud.gateway.webflux.ProxyExchange;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -14,7 +12,6 @@ import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Mono;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api")
@@ -39,10 +36,10 @@ public class GatewayController {
                 body = List.of(
                         mapper.readValue(response1.getBody(), ID.class).uuid(),
                         mapper.readValue(response2.getBody(), ID.class).uuid());
-            } catch (JsonProcessingException e) {
+            } catch (JacksonException e) {
                 throw new RuntimeException(e);
             }
-            HttpHeaders httpHeaders = HttpHeaders.writableHttpHeaders(response1.getHeaders());
+            HttpHeaders httpHeaders = HttpHeaders.copyOf(response1.getHeaders());
             httpHeaders.setContentType(MediaType.APPLICATION_JSON);
             return ResponseEntity.status(response1.getStatusCode()).headers(httpHeaders).body(body);
         });

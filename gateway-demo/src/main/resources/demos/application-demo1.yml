@@ -3,11 +3,13 @@
 spring:
   cloud:
     gateway:
-      routes:
-        - id: route1
-          uri: https://httpbin.org
-          predicates:
-            - Path=/uuid
+      server:
+        webflux:
+          routes:
+            - id: route1
+              uri: https://httpbin.org
+              predicates:
+                - Path=/uuid
 
 # Show a basic path predicate routing to a destination uri
 

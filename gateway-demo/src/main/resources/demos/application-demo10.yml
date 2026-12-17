@@ -6,11 +6,13 @@
 spring:
   cloud:
     gateway:
-      routes:
-        - id: scattergather
-          uri: forward:/api/scattergather/uuids
-          predicates:
-            - Path=/uuids
+      server:
+        webflux:
+          routes:
+            - id: scattergather
+              uri: forward:/api/scattergather/uuids
+              predicates:
+                - Path=/uuids
 
 # Test using the command below
 # http :8080/api/scattergather/uuids
