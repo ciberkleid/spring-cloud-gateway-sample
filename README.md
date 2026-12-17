@@ -25,3 +25,42 @@ You can also run the backend locally (update the uri addresses in the demos to h
 ```shell
 docker run -d --rm --name httpbin -p 80:80 kennethreitz/httpbin
 ```
+
+## Actuator endpoin examples
+
+```shell
+http :8080/actuator/gateway/routes | jq
+```
+
+Include a route ID:
+```shell
+http :8080/actuator/gateway/routes/modify_request_body | jq
+```
+
+```shell
+http :8080/actuator/gateway/globalfilters | jq
+```
+
+```shell
+http :8080/actuator/gateway/routepredicates | jq
+```
+
+```shell
+http :8080/actuator/gateway/routefilters | jq
+```
+
+```shell
+http post :8080/post --raw Hello! | grep data  # Run a request first
+http :8080/actuator/metrics/spring.cloud.gateway.requests | jq
+```
+
+Include a route ID:
+```shell
+http post :8080/post --raw Hello! | grep data  # Run a request first
+http ":8080/actuator/metrics/spring.cloud.gateway.requests?tag=routeId:modify_request_body" | jq
+```
+
+With Circuit Breakers (see demos 6 & 7)
+```shell
+http ":8080/actuator/metrics/resilience4j.circuitbreaker.state?tag=state:open&tag=name:myCircuitBreaker" | jq
+```
