@@ -1,15 +1,6 @@
 spring:
   application:
     name: gateway-demo
-  cloud:
-    gateway:
-      server:
-        webflux:
-          metrics:
-            enabled: true   # Set false to disable Gateway metrics such as /actuator/metrics/spring.cloud.gateway.routes.count.
-          actuator:
-            verbose:
-              enabled: true   # Default. Set false for raw predicate and filter strings at /actuator/gateway/routes.
 
 management:
   endpoint:

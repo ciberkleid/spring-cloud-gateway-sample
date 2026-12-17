@@ -30,7 +30,7 @@ public class GatewayController {
         return Mono.zip(responseMono1, responseMono2).map(responses -> {
             ResponseEntity<String> response1 = responses.getT1();
             ResponseEntity<String> response2 = responses.getT2();
-            List<String> body = null;
+            List<String> body;
             try {
                 var mapper = new ObjectMapper();
                 body = List.of(
